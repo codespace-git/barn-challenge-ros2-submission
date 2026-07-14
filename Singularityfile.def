@@ -1,0 +1,21 @@
+bootstrap:docker
+from ros:jazzy
+
+# create the workspace
+%setup
+    mkdir -p ${SINGULARITY_ROOTFS}/barn_ws/src/The-Barn-Challenge-Ros2
+# copy files over
+%files
+    jackal_helper /barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper
+    res /barn_ws/src/The-Barn-Challenge-Ros2/res
+    report_test.py /barn_ws/src/The-Barn-Challenge-Ros2/report_test.py
+    test.sh /barn_ws/test.sh
+
+
+source /opt/ros/jazzy/setup.sh
+cd barn_ws/
+rosdep init; rosdep update
+    rosdep install -y --from-paths . --ignore-src 
+    colcon build
+
+
