@@ -1,33 +1,39 @@
 Bootstrap: docker
 From: ros:jazzy
 
-# create the workspace
 %setup
     mkdir -p ${SINGULARITY_ROOTFS}/barn_ws/src/The-Barn-Challenge-Ros2
-# copy files over
+
 %files
-    src/The-Barn-Challenge-Ros2/jackal_helper /barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper
-    src/The-Barn-Challenge-Ros2/res /barn_ws/src/The-Barn-Challenge-Ros2/res
-    src/The-Barn-Challenge-Ros2/report_test.py /barn_ws/src/The-Barn-Challenge-Ros2/report_test.py
-    test.sh /barn_ws/test.sh
+    ./src/The-Barn-Challenge-Ros2/jackal_helper /barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper
+    ./src/The-Barn-Challenge-Ros2/res /barn_ws/src/The-Barn-Challenge-Ros2/res
+    ./src/The-Barn-Challenge-Ros2/report_test.py /barn_ws/src/The-Barn-Challenge-Ros2/report_test.py
+    ./test.sh /barn_ws/test.sh
 
 %environment
     . /opt/ros/jazzy/setup.sh
     . /barn_ws/install/local_setup.sh
+    export PATH=/barn_ws/bin:$PATH
+    cd /barn_ws
 
 %post
-    . /opt/ros/jazzy/setup.sh 
+    DEBIAN_FRONTEND=noninteractive
     apt-get update
-    apt-get install -y \
-        ros-jazzy-clearpath-common \
-        ros-jazzy-clearpath-config \
-        ros-jazzy-clearpath-msgs \
-        ros-jazzy-clearpath-simulator
+    apt-get install -y ros-jazzy-ros-gz
+
+    . /opt/ros/jazzy/setup.sh
+
     cd /barn_ws
     rosdep init || true
     rosdep update
-    rosdep install -y --from-paths src --ignore-src 
-    colcon build 
+    rosdep install -y --from-paths . --ignore-src
+    colcon build
 
-
-
+    mkdir -p /barn_ws/bin
+    cat > /barn_ws/bin/barn_launch << 'EOF'
+#!/bin/bash
+. /opt/ros/jazzy/setup.sh
+. /barn_ws/install/local_setup.sh
+ros2 launch jackal_helper BARN_runner.launch.py world_idx:="$1"
+EOF
+    chmod +x /barn_ws/bin/barn_launch
