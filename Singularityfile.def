@@ -7,6 +7,7 @@ From: ros:jazzy
 # copy files over
 %files
     barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper /barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper
+    barn_ws/src/The-Barn-Challenge-Ros2/res /barn_ws/src/The-Barn-Challenge-Ros2/res
     barn_ws/src/The-Barn-Challenge-Ros2/report_test.py /barn_ws/src/The-Barn-Challenge-Ros2/report_test.py
     barn_ws/test.sh /barn_ws/test.sh
 
