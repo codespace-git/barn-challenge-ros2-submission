@@ -6,13 +6,17 @@ From: ros:jazzy
     mkdir -p ${SINGULARITY_ROOTFS}/barn_ws/src/The-Barn-Challenge-Ros2
 # copy files over
 %files
-    barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper /barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper
-    barn_ws/src/The-Barn-Challenge-Ros2/res /barn_ws/src/The-Barn-Challenge-Ros2/res
-    barn_ws/src/The-Barn-Challenge-Ros2/report_test.py /barn_ws/src/The-Barn-Challenge-Ros2/report_test.py
-    barn_ws/test.sh /barn_ws/test.sh
+    src/The-Barn-Challenge-Ros2/jackal_helper /barn_ws/src/The-Barn-Challenge-Ros2/jackal_helper
+    src/The-Barn-Challenge-Ros2/res /barn_ws/src/The-Barn-Challenge-Ros2/res
+    src/The-Barn-Challenge-Ros2/report_test.py /barn_ws/src/The-Barn-Challenge-Ros2/report_test.py
+    test.sh /barn_ws/test.sh
+
+%environment
+    . /opt/ros/jazzy/setup.sh
+    . /barn_ws/install/local_setup.sh
 
 %post
-    . /opt/ros/jazzy/setup.sh
+    . /opt/ros/jazzy/setup.sh 
     apt-get update
     apt-get install -y \
         ros-jazzy-clearpath-common \
@@ -23,7 +27,7 @@ From: ros:jazzy
     rosdep init || true
     rosdep update
     rosdep install -y --from-paths src --ignore-src 
-    colcon build --symlink-install
-    . install/local_setup.sh
+    colcon build 
+
 
 

@@ -1,2 +1,5 @@
 Dockerfile
 entry.sh
+./src/The-Barn-Challenge-Ros2/jackal_helper/scripts/__pycache__
+./src/The-Barn-Challenge-Ros2/jackal_helper/config/platform/launch/__pycache__
+./src/The-Barn-Challenge-Ros2/jackal_helper/config/sensors/launch/__pycache__
